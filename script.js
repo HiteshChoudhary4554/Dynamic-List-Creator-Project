@@ -17,44 +17,36 @@ function addTodo() {
               </div>`;
   li.classList.add("list-item");
   ul.appendChild(li);
-  const deleteBtn = li.querySelector(".delete-btn");
-  deleteBtn.addEventListener("click", () => {
-    li.remove();
+
+  li.querySelector(".delete-btn").addEventListener("click", (e) => {
+    li.remove(e.target);
   });
 
-  const editBtn = li.querySelector(".edit-btn");
-  editBtn.addEventListener("click", (e) => {
-    if (e.target.classList.contains("edit-btn")) {
-      const li = e.target.closest("li");
-      const span = li.querySelector(".item-text");
-
-      const input = document.createElement("input");
-      input.type = "text";
-      input.value = span.textContent;
-      input.className = "input-field";
-
-      span.replaceWith(input);
-
+  li.querySelector(".edit-btn").addEventListener("click", (e) => {
+    if (Array.from(e.target.classList).includes("edit-btn")) {
+      e.target.classList.replace("edit-btn", "save-btn");
       e.target.value = "Save";
-      e.target.classList.remove("edit-btn");
-      e.target.classList.add("save-btn");
-    } else if (e.target.classList.contains("save-btn")) {
-      const li = e.target.closest("li");
-      const input = li.querySelector("input[type='text']");
 
-      const span = document.createElement("span");
-      span.className = "item-text";
-      span.textContent = input.value;
-
-      // input replace with span
-      input.replaceWith(span);
-
-      // button back to Edit
+      let span = li.querySelector(".item-text");
+      let input = document.createElement("input");
+      input.type = "text";
+      input.style.padding = "5px";
+      input.style.width = "100%";
+      input.className = "item-text";
+      input.value = span.innerText;
+      span.replaceWith(input);
+    } else if (Array.from(e.target.classList).includes("save-btn")) {
+      e.target.classList.replace("save-btn", "edit-btn");
       e.target.value = "Edit";
-      e.target.classList.remove("save-btn");
-      e.target.classList.add("edit-btn");
+
+      let input = li.querySelector(".item-text");
+      let span = document.createElement("span");
+      span.className = "item-text";
+      span.innerText = input.value;
+      input.replaceWith(span);
     }
   });
+
   listInput.value = "";
 }
 

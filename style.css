@@ -103,6 +103,13 @@ body {
   margin-right: 5px;
 }
 
+.save-btn {
+  background: rgb(24, 201, 24);
+  color: #fff;
+  margin-right: 5px;
+}
+
+
 .edit-btn:hover {
   background: #e0a800;
 }
